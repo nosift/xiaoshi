@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小诗与五个男模</title>
+  <style>
+    :root {
+      --bg: #f4ede3;
+      --bg-deep: #14171d;
+      --panel: rgba(255, 250, 244, 0.88);
+      --panel-strong: rgba(255, 248, 239, 0.95);
+      --line: rgba(88, 57, 43, 0.14);
+      --line-strong: rgba(88, 57, 43, 0.22);
+      --text: #261d1b;
+      --muted: #6c5750;
+      --muted-2: #8e766d;
+      --accent: #b44f4b;
+      --accent-soft: #d38168;
+      --gold: #d3a75f;
+      --green: #477a67;
+      --shadow: 0 28px 80px rgba(31, 22, 18, 0.16);
+      --shadow-soft: 0 14px 34px rgba(31, 22, 18, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(211, 167, 95, 0.22), transparent 26%),
+        radial-gradient(circle at 85% 10%, rgba(180, 79, 75, 0.14), transparent 22%),
+        linear-gradient(180deg, #f8f1e8 0%, #f2e7da 38%, #ead7ca 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.36), transparent 32%),
+        linear-gradient(0deg, rgba(20, 23, 29, 0.05), rgba(20, 23, 29, 0.08));
+      pointer-events: none;
+    }
+
+    .page {
+      width: min(1360px, calc(100vw - 28px));
+      margin: 22px auto 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .masthead {
+      position: relative;
+      min-height: 270px;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      background: #1a1514;
+    }
+
+    .masthead img {
+      width: 100%;
+      height: 100%;
+      min-height: 270px;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.03);
+      filter: saturate(1.02) contrast(1.04);
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20, 17, 16, 0.8) 0%, rgba(20, 17, 16, 0.48) 45%, rgba(20, 17, 16, 0.28) 100%),
+        linear-gradient(0deg, rgba(20, 17, 16, 0.46), transparent 46%);
+    }
+
+    .masthead-copy {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: space-between;
+      padding: 24px 26px 26px;
+      color: #fff6ec;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 246, 236, 0.14);
+      border: 1px solid rgba(255, 246, 236, 0.22);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .title {
+      margin-top: 18px;
+      font-family: "STSong", "Songti SC", "Noto Serif SC", serif;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.04;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-shadow: 0 14px 34px rgba(0, 0, 0, 0.26);
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(255, 246, 236, 0.86);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255, 246, 236, 0.12);
+      border: 1px solid rgba(255, 246, 236, 0.18);
+      color: rgba(255, 246, 236, 0.92);
+      font-size: 12px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .scene-shell,
+    .sidebar .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(16px);
+    }
+
+    .scene-shell {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .scene-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      background: #1a1514;
+    }
+
+    .scene-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.01);
+    }
+
+    .scene-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(24, 18, 16, 0.1) 0%, rgba(24, 18, 16, 0.08) 35%, rgba(24, 18, 16, 0.7) 100%),
+        linear-gradient(90deg, rgba(24, 18, 16, 0.48), transparent 48%);
+      pointer-events: none;
+    }
+
+    .scene-topline,
+    .scene-bottomline {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .scene-topline {
+      top: 20px;
+    }
+
+    .scene-bottomline {
+      bottom: 22px;
+      align-items: end;
+    }
+
+    .chapter-pill,
+    .location-pill,
+    .badge-pill,
+    .mood-pill,
+    .zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .chapter-pill,
+    .location-pill,
+    .badge-pill,
+    .mood-pill {
+      border: 1px solid rgba(255, 246, 236, 0.22);
+      background: rgba(23, 18, 16, 0.34);
+      color: #fff6ec;
+    }
+
+    .scene-copy {
+      max-width: 580px;
+      color: #fff6ec;
+      text-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .scene-copy h2 {
+      margin: 0;
+      font-family: "STSong", "Songti SC", "Noto Serif SC", serif;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .scene-copy p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255, 246, 236, 0.86);
+    }
+
+    .zoom-btn {
+      border: 1px solid rgba(255, 246, 236, 0.24);
+      background: rgba(255, 246, 236, 0.12);
+      color: #fff6ec;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .zoom-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 246, 236, 0.18);
+    }
+
+    .dialogue-shell {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.06));
+    }
+
+    .speaker-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .speaker-name {
+      font-family: "STSong", "Songti SC", "Noto Serif SC", serif;
+      font-size: clamp(28px, 3.5vw, 40px);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .speaker-role {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .focus-box {
+      min-width: 220px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(88, 57, 43, 0.1);
+    }
+
+    .focus-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(38, 29, 27, 0.08);
+      border: 1px solid rgba(38, 29, 27, 0.08);
+      overflow: hidden;
+    }
+
+    .fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-soft) 55%, var(--gold) 100%);
+      box-shadow: 0 0 18px rgba(180, 79, 75, 0.22);
+      transition: width 0.28s ease;
+    }
+
+    .story {
+      font-size: 16px;
+      line-height: 2;
+      white-space: pre-line;
+      min-height: 168px;
+    }
+
+    .story-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(88, 57, 43, 0.1);
+    }
+
+    .story-meta strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .story-meta span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .choice {
+      border: 1px solid rgba(88, 57, 43, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      color: inherit;
+      box-shadow: 0 10px 24px rgba(31, 22, 18, 0.06);
+    }
+
+    .choice:hover {
+      transform: translateY(-2px);
+      border-color: rgba(180, 79, 75, 0.28);
+      box-shadow: 0 18px 30px rgba(31, 22, 18, 0.1);
+    }
+
+    .choice-main {
+      display: block;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .choice-extra {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .choice-impact {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sidebar {
+      display: grid;
+      gap: 16px;
+    }
+
+    .sidebar .card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .progress-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .progress-head strong {
+      font-size: 15px;
+    }
+
+    .progress-head span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .chapter-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(38, 29, 27, 0.08);
+      overflow: hidden;
+    }
+
+    .chapter-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7f4f3d 0%, #c57554 58%, #d9b46e 100%);
+      transition: width 0.28s ease;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .summary-chip {
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(88, 57, 43, 0.08);
+    }
+
+    .summary-chip strong {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-chip span {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .boys {
+      display: grid;
+      gap: 10px;
+    }
+
+    .boy {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(88, 57, 43, 0.08);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .boy.active {
+      border-color: rgba(180, 79, 75, 0.28);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(180, 79, 75, 0.08);
+    }
+
+    .boy-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 23, 29, 0.06);
+      font-size: 22px;
+    }
+
+    .boy-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .boy-role {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .boy-meter {
+      height: 8px;
+      border-radius: 999px;
+      margin-top: 8px;
+      background: rgba(38, 29, 27, 0.08);
+      overflow: hidden;
+    }
+
+    .boy-meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .scorebox {
+      text-align: right;
+      min-width: 62px;
+    }
+
+    .score {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .rank {
+      margin-top: 4px;
+      color: var(--muted-2);
+      font-size: 11px;
+    }
+
+    .log-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .log-item {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(88, 57, 43, 0.08);
+    }
+
+    .log-item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .log-item p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .log-impact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .thumb {
+      position: relative;
+      border: 0;
+      padding: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #1a1514;
+      min-height: 112px;
+      box-shadow: 0 10px 22px rgba(31, 22, 18, 0.12);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .thumb:hover img {
+      transform: scale(1.04);
+    }
+
+    .thumb.active {
+      outline: 2px solid rgba(180, 79, 75, 0.42);
+      outline-offset: 2px;
+    }
+
+    .thumb.locked img {
+      filter: blur(4px) saturate(0.2) brightness(0.65);
+    }
+
+    .thumb::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(20, 17, 16, 0.52);
+      color: #fff6ec;
+      font-size: 12px;
+      line-height: 1.4;
+      backdrop-filter: blur(10px);
+      text-align: left;
+    }
+
+    .endings {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ending-tag {
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(88, 57, 43, 0.12);
+      background: rgba(255, 255, 255, 0.56);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ending-tag.unlocked {
+      border-color: rgba(180, 79, 75, 0.24);
+      background: rgba(180, 79, 75, 0.1);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      flex: 1;
+      min-width: 136px;
+      border: 1px solid rgba(88, 57, 43, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ghost-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(180, 79, 75, 0.28);
+    }
+
+    .small {
+      margin-top: 10px;
+      color: var(--muted-2);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(17, 13, 12, 0.76);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .lightbox.open {
+      display: grid;
+    }
+
+    .lightbox-panel {
+      width: min(1100px, 100%);
+      background: rgba(255, 248, 239, 0.94);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .lightbox-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .lightbox-close {
+      border: 0;
+      background: rgba(20, 23, 29, 0.08);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .lightbox-image {
+      width: 100%;
+      max-height: min(78vh, 760px);
+      object-fit: contain;
+      display: block;
+      border-radius: 18px;
+      background: #1a1514;
+    }
+
+    @media (max-width: 1080px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .scene-media {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100vw - 18px, 100%);
+        margin: 10px auto 22px;
+      }
+
+      .masthead-copy,
+      .dialogue-shell,
+      .sidebar .card {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .scene-topline,
+      .scene-bottomline {
+        left: 14px;
+        right: 14px;
+      }
+
+      .scene-media {
+        aspect-ratio: auto;
+        min-height: 280px;
+      }
+
+      .speaker-row {
+        align-items: flex-start;
+      }
+
+      .focus-box {
+        width: 100%;
+      }
+
+      .choices {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <img id="coverImage" alt="小诗与五个男模封面" />
+      <div class="masthead-copy">
+        <div>
+          <div class="eyebrow">互动恋爱视觉小说 Demo</div>
+          <div class="title">小诗与五个男模</div>
+          <div class="subtitle">
+            现在这版把项目里新增的封面图、剧情图和结局图都接进了流程里。主舞台跟随剧情切换 CG，右侧会同步记录你的选择、人物走势与已解锁结局，整体更接近可以直接演示的 H5 恋爱小游戏。
+          </div>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">题材：后台修罗场</div>
+          <div class="metric">玩法：剧情选择 + 好感竞争</div>
+          <div class="metric">新增：CG 图鉴 + 互动记录</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="scene-shell">
+        <div class="scene-media">
+          <img id="sceneImage" alt="当前剧情画面" />
+          <div class="scene-topline">
+            <div class="chapter-pill" id="chapterPill">第一章</div>
+            <button class="zoom-btn" id="imageZoomBtn" type="button">查看大图</button>
+          </div>
+          <div class="scene-bottomline">
+            <div class="scene-copy">
+              <div class="location-pill" id="location">🎬 霓虹时尚秀后台</div>
+              <h2 id="sceneTitle">门被推开的那一秒</h2>
+              <p id="sceneCaption">后台初见，所有人的注意力都被你打乱。</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+              <div class="badge-pill" id="sceneBadge">夜色正在升温</div>
+              <div class="mood-pill" id="moodPill">情绪：暧昧失控</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialogue-shell">
+          <div class="speaker-row">
+            <div>
+              <div class="speaker-name" id="speaker">旁白</div>
+              <div class="speaker-role" id="role">故事正在开始</div>
+            </div>
+            <div class="focus-box">
+              <div class="focus-head">
+                <span id="focusLabel">当前最高好感</span>
+                <strong id="focusValue">0%</strong>
+              </div>
+              <div class="bar"><div class="fill" id="focusFill"></div></div>
+            </div>
+          </div>
+
+          <div class="story" id="story"></div>
+
+          <div class="story-meta">
+            <div>
+              <strong>本段提示</strong>
+              <span id="choiceNote">不同表达会推动不同角色的心动值。</span>
+            </div>
+            <div>
+              <strong>场景情绪</strong>
+              <span id="sceneHint">先试探，再决定把时间留给谁。</span>
+            </div>
+          </div>
+
+          <div class="choices" id="choices"></div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card">
+          <h3 class="card-title">剧情进度</h3>
+          <div class="progress-grid">
+            <div class="progress-head">
+              <strong id="progressTitle">第一章 · 初见</strong>
+              <span id="progressMeta">1 / 4</span>
+            </div>
+            <div class="chapter-bar"><div class="chapter-fill" id="chapterFill"></div></div>
+            <div class="summary-grid">
+              <div class="summary-chip">
+                <strong>当前领跑</strong>
+                <span id="routeLead">暂时无人领先</span>
+              </div>
+              <div class="summary-chip">
+                <strong>已解锁 CG</strong>
+                <span id="galleryCount">0 / 8</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">人物势能</h3>
+          <div class="boys" id="boys"></div>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">今晚记录</h3>
+          <div class="log-list" id="historyLog"></div>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">CG 图鉴</h3>
+          <div class="gallery" id="gallery"></div>
+          <div class="small">推进剧情会自动解锁更多画面。点击缩略图可以随时回看已解锁图片。</div>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">已达成结局</h3>
+          <div class="endings" id="endingTags"></div>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">操作</h3>
+          <div class="actions">
+            <button class="ghost-btn" id="restartBtn" type="button">重新开始</button>
+            <button class="ghost-btn" id="reviewCgBtn" type="button">查看当前 CG</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div class="lightbox-title" id="lightboxTitle">CG 回看</div>
+        <button class="lightbox-close" id="lightboxClose" type="button">×</button>
+      </div>
+      <img class="lightbox-image" id="lightboxImage" alt="CG 大图" />
+    </div>
+  </div>
+
+  <script>
+    const assets = {
+      cover: {
+        src: "../assets/cover.jpg",
+        label: "封面主视觉",
+        title: "今夜开场",
+        alt: "小诗与五个男模封面主视觉"
+      },
+      backstage: {
+        src: "../assets/backstage.jpg",
+        label: "后台初见",
+        title: "后台初见",
+        alt: "小诗第一次走入后台时的剧情图"
+      },
+      all: {
+        src: "../assets/all.jpg",
+        label: "五人修罗场",
+        title: "五人修罗场",
+        alt: "五个男模同时围绕小诗的剧情图"
+      },
+      ice: {
+        src: "../assets/ice.jpg",
+        label: "裴沉镜前凝视",
+        title: "裴沉路线 CG",
+        alt: "裴沉镜前凝视小诗的剧情图"
+      },
+      sun: {
+        src: "../assets/sun.jpg",
+        label: "陆曜灯光下邀约",
+        title: "陆曜路线 CG",
+        alt: "陆曜在灯光下向小诗发出邀约的剧情图"
+      },
+      gentle: {
+        src: "../assets/gentle.jpg",
+        label: "温叙递热可可",
+        title: "温叙路线 CG",
+        alt: "温叙递给小诗热可可的剧情图"
+      },
+      fox: {
+        src: "../assets/fox.jpg",
+        label: "沈弋暗门低语",
+        title: "沈弋路线 CG",
+        alt: "沈弋在暗门处低声和小诗说话的剧情图"
+      },
+      puppy: {
+        src: "../assets/puppy.jpg",
+        label: "江临夜街表白",
+        title: "江临路线 CG",
+        alt: "江临在夜街向小诗表白的剧情图"
+      }
+    };
+
+    const galleryOrder = ["cover", "backstage", "all", "ice", "sun", "gentle", "fox", "puppy"];
+
+    const characters = {
+      ice: { name: "裴沉", role: "高冷禁欲系", icon: "🖤", desc: "话少眼冷，越靠近越危险", score: 0, ending: "冷月偏爱" },
+      sun: { name: "陆曜", role: "阳光撩人系", icon: "☀️", desc: "笑起来像舞台追光", score: 0, ending: "月光热恋" },
+      gentle: { name: "温叙", role: "温柔治愈系", icon: "🤍", desc: "很会看你的情绪", score: 0, ending: "温柔捕获" },
+      fox: { name: "沈弋", role: "腹黑成熟系", icon: "🦊", desc: "说话总像另有深意", score: 0, ending: "危险着迷" },
+      puppy: { name: "江临", role: "年下黏人系", icon: "🐶", desc: "眼神热烈得藏不住", score: 0, ending: "年下失守" }
+    };
+
+    const nodes = {
+      start: {
+        chapter: "第一章 · 初见",
+        step: 1,
+        location: "🎬 霓虹时尚秀后台",
+        badge: "夜色正在升温",
+        title: "门被推开的那一秒",
+        caption: "后台初见，所有人的注意力都被你打乱。",
+        mood: "情绪：暧昧失控",
+        hint: "不同开场会让你更快进入某条路线。",
+        choiceNote: "这是今晚的第一步，试探会直接改变后续的气氛。",
+        speaker: "旁白",
+        role: "午夜大秀即将开场",
+        focusLabel: "全场目光",
+        sceneId: "backstage",
+        story: "你叫小诗，是今晚被临时邀请到后台的神秘少女。\n刚推开化妆间的门，五个顶级男模同时朝你看过来。\n空气像被香水、闪光灯和心跳搅乱了。\n第一个朝你走来的人，是——",
+        choices: [
+          { text: "看向那个眼神最冷、最难靠近的男人", next: "ice1", effect: { ice: 2 } },
+          { text: "朝那个笑得最耀眼的人走过去", next: "sun1", effect: { sun: 2 } },
+          { text: "先站在原地，礼貌地和所有人打招呼", next: "all1", effect: { gentle: 1, fox: 1, puppy: 1 } }
+        ]
+      },
+      ice1: {
+        chapter: "第二章 · 试探",
+        step: 2,
+        location: "🪞 主后台镜前区",
+        badge: "气压很低，但视线发烫",
+        title: "镜前的冷光",
+        caption: "裴沉明明站得克制，却把压迫感给得很满。",
+        mood: "情绪：冰面下的心动",
+        hint: "正面回击会更容易撬开裴沉的情绪。",
+        choiceNote: "裴沉喜欢能接得住他锋芒的人。",
+        speaker: "裴沉",
+        role: "高冷禁欲系",
+        focus: "ice",
+        focusLabel: "裴沉心动值",
+        sceneId: "ice",
+        story: "裴沉垂眼看你，指尖慢条斯理地整理袖扣。\n“你不是工作人员。”\n他说得像在审问，可视线却停在你耳边的碎发上。\n“那你是来找人的，还是……来看我？”",
+        choices: [
+          { text: "“也许两种都有。”微笑反击", next: "corridor", effect: { ice: 2, fox: 1 } },
+          { text: "“你这么自信？”故意逗他", next: "corridor", effect: { ice: 1, sun: 1 } },
+          { text: "“我只是迷路了。”先保守一点", next: "corridor", effect: { gentle: 1 } }
+        ]
+      },
+      sun1: {
+        chapter: "第二章 · 试探",
+        step: 2,
+        location: "💡 灯光测试区",
+        badge: "像被追光偏爱的一秒",
+        title: "最亮的那道光",
+        caption: "陆曜一开口，整个后台都像被他拉进更热的温度里。",
+        mood: "情绪：热烈而轻快",
+        hint: "给他回应和留白，都能让陆曜更上头。",
+        choiceNote: "陆曜吃直球，也吃若即若离的甜头。",
+        speaker: "陆曜",
+        role: "阳光撩人系",
+        focus: "sun",
+        focusLabel: "陆曜心动值",
+        sceneId: "sun",
+        story: "陆曜一边笑一边朝你走近，像是整个后台最明亮的一束光。\n“你一来，导演都该担心主镜头被抢了。”\n他说话太自然，像你们早就认识。\n“等会儿结束，要不要跟我一起溜出去喝点东西？”",
+        choices: [
+          { text: "“你邀请人的方式一直这么熟练吗？”", next: "corridor", effect: { sun: 2, fox: 1 } },
+          { text: "“看你表现。”给他一点甜头", next: "corridor", effect: { sun: 2, puppy: 1 } },
+          { text: "“先让我看看你值不值得。”", next: "corridor", effect: { sun: 1, ice: 1 } }
+        ]
+      },
+      all1: {
+        chapter: "第二章 · 试探",
+        step: 2,
+        location: "🥂 后台公共休息区",
+        badge: "所有人的目光都在你身上",
+        title: "五人修罗场",
+        caption: "你没有立刻站队，于是每个人都开始想办法争取你的注意力。",
+        mood: "情绪：试探升级",
+        hint: "这一段是多线入口，决定你会先触发谁的专属互动图。",
+        choiceNote: "先陪谁，谁就更可能在后半场占据优势。",
+        speaker: "旁白",
+        role: "气氛开始失控",
+        focusLabel: "全员竞争度",
+        sceneId: "all",
+        story: "你礼貌地和所有人打了招呼。\n温叙递给你一杯热可可，江临已经凑过来问你是不是第一次来这种秀场。\n角落里，沈弋半倚在桌边，像看戏一样打量你。\n你决定先和谁多说两句？",
+        choices: [
+          { text: "接过温叙的可可，先和温柔的人说话", next: "gentle1", effect: { gentle: 2 } },
+          { text: "被江临的热情打动，先陪他聊天", next: "puppy1", effect: { puppy: 2 } },
+          { text: "走向那个一直在看你的沈弋", next: "fox1", effect: { fox: 2 } }
+        ]
+      },
+      gentle1: {
+        chapter: "第二章 · 试探",
+        step: 2,
+        location: "☕ 安静休息角",
+        badge: "温柔从不是没有力量",
+        title: "掌心的热可可",
+        caption: "温叙不抢你的呼吸，只是慢慢把安全感递到你手里。",
+        mood: "情绪：缓慢升温",
+        hint: "只要你愿意停留，温叙会很快形成稳定优势。",
+        choiceNote: "他更在意你是否愿意把情绪交给他看。",
+        speaker: "温叙",
+        role: "温柔治愈系",
+        focus: "gentle",
+        focusLabel: "温叙心动值",
+        sceneId: "gentle",
+        story: "温叙把温度刚好的可可递到你掌心，声音也轻。\n“第一次来这种地方吧？你看起来有点紧张。”\n他没有逼近，却让人很容易放下防备。\n“要是你不习惯，我可以陪你待到结束。”",
+        choices: [
+          { text: "“你一直都这么照顾人吗？”", next: "corridor", effect: { gentle: 2 } },
+          { text: "“那你可别中途把我丢下。”", next: "corridor", effect: { gentle: 2, puppy: 1 } },
+          { text: "“谢谢，我其实没你想得那么脆弱。”", next: "corridor", effect: { ice: 1, gentle: 1 } }
+        ]
+      },
+      fox1: {
+        chapter: "第二章 · 试探",
+        step: 2,
+        location: "🎩 造型道具间门口",
+        badge: "危险从来比温顺更迷人",
+        title: "暗门后的低语",
+        caption: "沈弋靠得不算近，却总把节奏拿在自己手里。",
+        mood: "情绪：危险挑逗",
+        hint: "如果你敢继续逼近，沈弋的路线很容易直接冲高。",
+        choiceNote: "回应得越大胆，他越会对你产生兴趣。",
+        speaker: "沈弋",
+        role: "腹黑成熟系",
+        focus: "fox",
+        focusLabel: "沈弋心动值",
+        sceneId: "fox",
+        story: "沈弋看着你笑，笑意却不完全温柔。\n“你从进门开始，已经让三个人乱了节奏。”\n他微微低头，像是要和你共享某个秘密。\n“所以，你是故意的，还是你自己都不知道自己有多危险？”",
+        choices: [
+          { text: "“你猜。”把主动权留给他", next: "corridor", effect: { fox: 2, ice: 1 } },
+          { text: "“那你也乱了吗？”直球反问", next: "corridor", effect: { fox: 2, sun: 1 } },
+          { text: "“你说得太夸张了。”装无辜", next: "corridor", effect: { gentle: 1, fox: 1 } }
+        ]
+      },
+      puppy1: {
+        chapter: "第二章 · 试探",
+        step: 2,
+        location: "🧥 试衣区外侧",
+        badge: "热烈的人，连呼吸都藏不住心事",
+        title: "夜街前的预告",
+        caption: "江临的情绪太直白，直白到让人很难不心软。",
+        mood: "情绪：热烈直球",
+        hint: "他最吃偏爱感，只要给回应就会追得更紧。",
+        choiceNote: "江临对你的反馈非常敏感，鼓励比打压更有效。",
+        speaker: "江临",
+        role: "年下黏人系",
+        focus: "puppy",
+        focusLabel: "江临心动值",
+        sceneId: "puppy",
+        story: "江临凑得很近，眼睛亮得毫不掩饰。\n“姐姐，你刚才一进来我就注意到了。”\n他说完又像怕你不信，赶紧补了一句：\n“真的，不是对谁都这样。”",
+        choices: [
+          { text: "“你这句是不是对很多人说过？”故意逗他", next: "corridor", effect: { puppy: 2, sun: 1 } },
+          { text: "“那你可要好好证明给我看。”", next: "corridor", effect: { puppy: 2 } },
+          { text: "摸摸他的头，“先别这么激动。”", next: "corridor", effect: { puppy: 1, gentle: 1 } }
+        ]
+      },
+      corridor: {
+        chapter: "第三章 · 定局前夜",
+        step: 3,
+        location: "🌙 后台长廊",
+        badge: "真正的选择，现在才开始",
+        title: "时间要留给谁",
+        caption: "所有人都开始向你伸手，今晚不可能再只是路过。",
+        mood: "情绪：心动加速",
+        hint: "这一选会直接决定谁拿到最终结局的关键分。",
+        choiceNote: "这次的偏爱会把某条路线彻底拉开差距。",
+        speaker: "旁白",
+        role: "大秀开场前 10 分钟",
+        focusLabel: "主线偏向度",
+        sceneId: "all",
+        story: "导演在远处喊人，后台一下子忙了起来。\n就在你准备往后退的时候，五个人几乎同时注意到你要离开。\n有人拦住去路，有人递来邀请，有人只是沉默地看着你。\n这一次，你想把今晚的时间留给谁？",
+        choices: [
+          { text: "跟裴沉去安静的天台透口气", next: "final", effect: { ice: 2 } },
+          { text: "和陆曜趁乱溜出去买夜宵", next: "final", effect: { sun: 2 } },
+          { text: "留下来陪温叙慢慢聊天", next: "final", effect: { gentle: 2 } },
+          { text: "跟沈弋玩一场危险的言语拉扯", next: "final", effect: { fox: 2 } },
+          { text: "答应江临看完秀后单独散步", next: "final", effect: { puppy: 2 } }
+        ]
+      },
+      final: {
+        chapter: "第四章 · 结局揭晓",
+        step: 4,
+        location: "💘 结局前夜",
+        badge: "今夜的心动已经有答案",
+        title: "最后一页即将翻开",
+        caption: "你的偏爱已经落地，接下来只差亲眼看清答案。",
+        mood: "情绪：心意落定",
+        hint: "查看专属结局后，结局名和 CG 会记录在右侧。",
+        choiceNote: "此处会根据当前最高好感自动跳到专属结局。",
+        speaker: "旁白",
+        role: "最后一页即将翻开",
+        focusLabel: "最终路线",
+        sceneId: "cover",
+        story: "故事来到结尾。\n你和某个人之间，已经悄悄偏向了不可逆的方向。",
+        choices: [
+          { text: "查看你的专属结局", next: "ENDING" }
+        ]
+      }
+    };
+
+    let current = "start";
+    let currentNodeData = null;
+    let historyLog = [];
+    let unlockedImages = new Set(["cover"]);
+    let unlockedEndings = new Set();
+
+    function setImage(img, asset) {
+      img.src = encodeURI(asset.src);
+      img.alt = asset.alt || asset.label;
+    }
+
+    function applyEffect(effect = {}) {
+      Object.keys(effect).forEach((key) => {
+        if (characters[key]) {
+          characters[key].score += effect[key];
+        }
+      });
+    }
+
+    function sortedCharacters() {
+      return Object.entries(characters).sort((a, b) => b[1].score - a[1].score);
+    }
+
+    function topCharacter() {
+      return sortedCharacters()[0][0];
+    }
+
+    function effectText(effect = {}) {
+      const parts = Object.entries(effect)
+        .filter(([key, value]) => characters[key] && value)
+        .map(([key, value]) => `${characters[key].name} +${value}`);
+      return parts.length ? parts.join(" · ") : "不影响好感";
+    }
+
+    function endingNode() {
+      const key = topCharacter();
+      const c = characters[key];
+      const endings = {
+        ice: {
+          chapter: "终章 · 冷月偏爱",
+          step: 4,
+          location: "🌌 天台夜风",
+          badge: "冷月偏爱",
+          title: "他终于低下眼睫",
+          caption: "裴沉把失控留给了你，也只留给了你。",
+          mood: "情绪：克制沦陷",
+          hint: "你解锁了裴沉结局与对应 CG。",
+          choiceNote: "结局已收录在右侧，可重新开始刷别的路线。",
+          speaker: c.name,
+          role: c.role,
+          focus: key,
+          focusLabel: c.name + " 心动值",
+          sceneId: "ice",
+          endingId: key,
+          story: "风吹乱了你的头发，裴沉抬手替你拨到耳后。\n他还是那副冷淡样子，声音却低得近乎温柔。\n“我本来不喜欢失控。”\n“但如果是因为你，好像也不是不能接受。”\n——你解锁了结局【冷月偏爱】"
+        },
+        sun: {
+          chapter: "终章 · 月光热恋",
+          step: 4,
+          location: "🥤 深夜便利店",
+          badge: "月光热恋",
+          title: "夜色里最亮的人",
+          caption: "陆曜把热烈藏不住，于是干脆全部交给你。",
+          mood: "情绪：轻快热恋",
+          hint: "你解锁了陆曜结局与对应 CG。",
+          choiceNote: "结局已收录在右侧，可重新开始刷别的路线。",
+          speaker: c.name,
+          role: c.role,
+          focus: key,
+          focusLabel: c.name + " 心动值",
+          sceneId: "sun",
+          endingId: key,
+          story: "陆曜带你逃离喧闹后台，在便利店门口笑得像少年。\n他把热牛奶塞进你手里，侧头看你：\n“今晚最好看的，不是秀。”\n“是你愿意跟我一起跑出来。”\n——你解锁了结局【月光热恋】"
+        },
+        gentle: {
+          chapter: "终章 · 温柔捕获",
+          step: 4,
+          location: "🕯️ 休息室暖灯下",
+          badge: "温柔捕获",
+          title: "他把安稳留给你",
+          caption: "温叙没有催促答案，却已经把偏爱写得很清楚。",
+          mood: "情绪：温柔落定",
+          hint: "你解锁了温叙结局与对应 CG。",
+          choiceNote: "结局已收录在右侧，可重新开始刷别的路线。",
+          speaker: c.name,
+          role: c.role,
+          focus: key,
+          focusLabel: c.name + " 心动值",
+          sceneId: "gentle",
+          endingId: key,
+          story: "温叙安静地陪你坐着，连沉默都显得舒服。\n他轻轻问你累不累，然后把外套披到你肩上。\n“我不急着要答案。”\n“但我希望你每次不安时，都愿意先来找我。”\n——你解锁了结局【温柔捕获】"
+        },
+        fox: {
+          chapter: "终章 · 危险着迷",
+          step: 4,
+          location: "🗝️ 道具间暗门后",
+          badge: "危险着迷",
+          title: "他终于只看你",
+          caption: "沈弋原本只想看戏，最后却成了局里最深的人。",
+          mood: "情绪：危险成瘾",
+          hint: "你解锁了沈弋结局与对应 CG。",
+          choiceNote: "结局已收录在右侧，可重新开始刷别的路线。",
+          speaker: c.name,
+          role: c.role,
+          focus: key,
+          focusLabel: c.name + " 心动值",
+          sceneId: "fox",
+          endingId: key,
+          story: "沈弋把你带到人少的地方，眼里全是明目张胆的兴味。\n“你知道吗？”他低声笑了下。\n“我原本只想看看你会把局面搅多乱。”\n“现在我改主意了——我想让你只看我。”\n——你解锁了结局【危险着迷】"
+        },
+        puppy: {
+          chapter: "终章 · 年下失守",
+          step: 4,
+          location: "🌃 秀场外长街",
+          badge: "年下失守",
+          title: "冲动也能很认真",
+          caption: "江临的喜欢藏不住，所以每一句都像表白。",
+          mood: "情绪：直球告白",
+          hint: "你解锁了江临结局与对应 CG。",
+          choiceNote: "结局已收录在右侧，可重新开始刷别的路线。",
+          speaker: c.name,
+          role: c.role,
+          focus: key,
+          focusLabel: c.name + " 心动值",
+          sceneId: "puppy",
+          endingId: key,
+          story: "江临跟在你身边，像只终于得到允许靠近的小狗。\n他走着走着突然停下，认真得不像玩笑。\n“我知道我看起来冲动。”\n“但喜欢你这件事，我是认真的。”\n——你解锁了结局【年下失守】"
+        }
+      };
+      const node = endings[key];
+      unlockedEndings.add(key);
+      unlockedImages.add(node.sceneId);
+      return node;
+    }
+
+    function renderScores(activeFocus = null) {
+      const boys = document.getElementById("boys");
+      const ranking = sortedCharacters();
+      const rankMap = {};
+      const maxScore = Math.max(...Object.values(characters).map((c) => c.score), 1);
+      ranking.forEach(([key], index) => {
+        rankMap[key] = index + 1;
+      });
+
+      boys.innerHTML = Object.entries(characters).map(([key, c]) => {
+        const percent = Math.max(8, Math.round((c.score / maxScore) * 100));
+        return `
+          <div class="boy ${activeFocus === key ? "active" : ""}">
+            <div class="boy-icon">${c.icon}</div>
+            <div>
+              <div class="boy-name">${c.name}</div>
+              <div class="boy-role">${c.role}</div>
+              <div class="boy-meter"><span style="width:${percent}%"></span></div>
+            </div>
+            <div class="scorebox">
+              <div class="score">${c.score}</div>
+              <div class="rank">No.${rankMap[key]}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistory() {
+      const historyEl = document.getElementById("historyLog");
+      if (!historyLog.length) {
+        historyEl.innerHTML = `
+          <div class="log-item">
+            <strong>记录还没开始</strong>
+            <p>做出第一步选择后，这里会按时间倒序显示你刚刚制造的心动轨迹。</p>
+          </div>
+        `;
+        return;
+      }
+
+      historyEl.innerHTML = historyLog.map((item) => `
+        <div class="log-item">
+          <strong>${item.title}</strong>
+          <p>${item.text}</p>
+          <div class="log-impact">${item.impact}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderGallery(activeSceneId) {
+      const gallery = document.getElementById("gallery");
+      gallery.innerHTML = galleryOrder.map((id) => {
+        const asset = assets[id];
+        const unlocked = unlockedImages.has(id);
+        return `
+          <button
+            class="thumb ${unlocked ? "" : "locked"} ${activeSceneId === id ? "active" : ""}"
+            data-id="${id}"
+            data-label="${unlocked ? asset.label : "未解锁 CG"}"
+            type="button"
+            ${unlocked ? "" : "disabled"}
+          >
+            <img src="${encodeURI(asset.src)}" alt="${asset.alt}" />
+          </button>
+        `;
+      }).join("");
+
+      gallery.querySelectorAll(".thumb").forEach((button) => {
+        if (!button.disabled) {
+          button.addEventListener("click", () => openLightbox(button.dataset.id));
+        }
+      });
+
+      document.getElementById("galleryCount").textContent = `${unlockedImages.size} / ${galleryOrder.length}`;
+    }
+
+    function renderEndings() {
+      const endingsEl = document.getElementById("endingTags");
+      endingsEl.innerHTML = Object.entries(characters).map(([key, c]) => `
+        <div class="ending-tag ${unlockedEndings.has(key) ? "unlocked" : ""}">
+          ${unlockedEndings.has(key) ? "已达成" : "未达成"} · ${c.ending}
+        </div>
+      `).join("");
+    }
+
+    function renderProgress(node) {
+      const step = node.step || 1;
+      const percent = Math.max(20, Math.round((step / 4) * 100));
+      document.getElementById("progressTitle").textContent = node.chapter || "剧情进行中";
+      document.getElementById("progressMeta").textContent = `${step} / 4`;
+      document.getElementById("chapterPill").textContent = node.chapter || "剧情进行中";
+      document.getElementById("chapterFill").style.width = percent + "%";
+
+      const leaderKey = topCharacter();
+      const leader = characters[leaderKey];
+      const hasScore = leader.score > 0;
+      document.getElementById("routeLead").textContent = hasScore ? `${leader.name} 领先 ${leader.score} 点` : "暂时无人领先";
+    }
+
+    function openLightbox(assetId) {
+      const asset = assets[assetId];
+      if (!asset) return;
+      setImage(document.getElementById("lightboxImage"), asset);
+      document.getElementById("lightboxTitle").textContent = asset.title;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function render(nodeKey) {
+      const node = nodeKey === "ENDING" ? endingNode() : nodes[nodeKey];
+      currentNodeData = node;
+      unlockedImages.add(node.sceneId);
+
+      const asset = assets[node.sceneId] || assets.cover;
+      setImage(document.getElementById("sceneImage"), asset);
+
+      document.getElementById("location").textContent = node.location || "";
+      document.getElementById("sceneBadge").textContent = node.badge || "剧情推进中";
+      document.getElementById("sceneTitle").textContent = node.title || "剧情推进中";
+      document.getElementById("sceneCaption").textContent = node.caption || "";
+      document.getElementById("moodPill").textContent = node.mood || "情绪：推进中";
+      document.getElementById("speaker").textContent = node.speaker || "";
+      document.getElementById("role").textContent = node.role || "";
+      document.getElementById("story").textContent = node.story || "";
+      document.getElementById("choiceNote").textContent = node.choiceNote || "选择会影响最终路线。";
+      document.getElementById("sceneHint").textContent = node.hint || "继续推进剧情，观察好感变化。";
+
+      const focusFill = document.getElementById("focusFill");
+      const focusLabel = document.getElementById("focusLabel");
+      const focusValue = document.getElementById("focusValue");
+      let activeFocus = node.focus || null;
+      let percent;
+
+      if (node.focus && characters[node.focus]) {
+        percent = Math.min(100, Math.max(12, characters[node.focus].score * 18));
+        focusFill.style.width = percent + "%";
+        focusLabel.textContent = node.focusLabel || `${characters[node.focus].name} 心动值`;
+        focusValue.textContent = `${percent}%`;
+      } else {
+        const winnerKey = topCharacter();
+        const winner = characters[winnerKey];
+        percent = Math.min(100, Math.max(winner.score > 0 ? 18 : 8, winner.score * 18));
+        focusFill.style.width = percent + "%";
+        focusLabel.textContent = node.focusLabel || "当前最高好感";
+        focusValue.textContent = `${percent}%`;
+        activeFocus = winner.score > 0 ? winnerKey : null;
+      }
+
+      renderScores(activeFocus);
+      renderHistory();
+      renderGallery(node.sceneId);
+      renderEndings();
+      renderProgress(node);
+
+      const choices = document.getElementById("choices");
+      choices.innerHTML = "";
+
+      (node.choices || []).forEach((choice, index) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.type = "button";
+        btn.innerHTML = `
+          <span class="choice-main">${choice.text}</span>
+          <span class="choice-extra">
+            <span>选项 ${index + 1}</span>
+            <span class="choice-impact">${effectText(choice.effect)}</span>
+          </span>
+        `;
+        btn.onclick = () => {
+          applyEffect(choice.effect);
+          historyLog = [
+            {
+              title: node.title || node.chapter || "剧情推进",
+              text: choice.text,
+              impact: effectText(choice.effect)
+            },
+            ...historyLog
+          ].slice(0, 6);
+          current = choice.next;
+          render(current);
+        };
+        choices.appendChild(btn);
+      });
+    }
+
+    function restart() {
+      Object.values(characters).forEach((c) => {
+        c.score = 0;
+      });
+      current = "start";
+      historyLog = [];
+      unlockedImages = new Set(["cover"]);
+      render(current);
+    }
+
+    document.getElementById("restartBtn").onclick = restart;
+    document.getElementById("reviewCgBtn").onclick = () => {
+      if (currentNodeData) openLightbox(currentNodeData.sceneId);
+    };
+    document.getElementById("imageZoomBtn").onclick = () => {
+      if (currentNodeData) openLightbox(currentNodeData.sceneId);
+    };
+    document.getElementById("lightboxClose").onclick = closeLightbox;
+    document.getElementById("lightbox").onclick = (event) => {
+      if (event.target.id === "lightbox") closeLightbox();
+    };
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+    });
+
+    setImage(document.getElementById("coverImage"), assets.cover);
+    restart();
+  </script>
+</body>
+</html>
